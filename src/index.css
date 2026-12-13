@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --color-paper: #faf7fb;
+  --color-ink: #1f1630;
+  --color-muted: #5c5470;
+  --color-line: #e3dcec;
+  --color-plum: #4b2e83;
+  --color-plum-dark: #38206a;
+  --color-lavender: #efe9f9;
+  --color-rose: #c4294f;
+  --color-rose-dark: #a31f40;
+  --color-blush: #fde9ee;
+  --color-yes: #23755a;
+  --color-some: #b87a0a;
+  --color-no: #a8384f;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); }
+:focus-visible { outline: 3px solid var(--color-plum); outline-offset: 2px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.6; }
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold;
+}
+@layer components {
+  .btn-primary { @apply btn bg-rose text-white hover:bg-rose-dark; }
+  .btn-quiet { @apply btn border border-line bg-white text-ink hover:bg-lavender; }
+  .icon-btn { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-lavender; }
+  .input { @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base; }
+  .floating { @apply border border-line bg-white shadow-xl shadow-plum/15; }
+  .error-box { @apply rounded-lg border border-no/30 bg-no/5 p-3 text-sm text-no; }
+}
+
+.leaflet-container { font-family: var(--font-sans); }
+/* Calmer map colours so the pins stand out. */
+.leaflet-tile-pane { filter: saturate(0.7) brightness(1.02); }
+.leaflet-container .leaflet-control-attribution { font-size: 11px; }
+.pin-anchor { background: none; border: 0; }
+/* On phones the shop sheet covers the bottom, so keep the attribution above it. */
+@media (max-width: 639px) {
+  .leaflet-control-zoom { display: none; }
+  .shop-open .leaflet-bottom { bottom: 68dvh; }
+}
+
+/* Map pin: a drop shape carrying the review count. */
+.pin { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50% 50% 50% 4px;
+  rotate: -45deg; background: var(--color-rose); border: 2px solid #fff; box-shadow: 0 2px 6px rgb(31 22 48 / 0.4); color: #fff; }
+.pin span { rotate: 45deg; font: 700 14px var(--font-sans); }
+.pin-selected { width: 46px; height: 46px; background: var(--color-ink); }
+.pin-unsafe { background: #7a1230; }
+.pin-result { width: 24px; height: 24px; background: #fff; border-color: var(--color-rose); }
+.me-dot { width: 16px; height: 16px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 6px rgb(26 115 232 / 0.2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-step { animation: guide-in 0.2s ease-out; }
+  @keyframes guide-in { from { opacity: 0; translate: 0 6px; } }
+}
