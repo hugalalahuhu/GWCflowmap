@@ -2,7 +2,7 @@
 
 A community map of how easy, comfortable, private and safe it is to buy menstrual products at real shops.
 
-**Live demo:** [YOUR LIVE LINK]
+**Live demo:** (https://gwcflowmap.vercel.app/)
 **Team:** PAB
 **Track:** Women's Health & Wellness
 
@@ -32,11 +32,6 @@ FlowMap puts real shops on a map and lets the community report what their visit 
 4. Log in, tap **Add a review**, answer a few questions, tick **I felt unsafe at this place**, and post.
 5. Open the filter button and choose **Marked unsafe by the community**.
 
-## Screenshots
-
-| Shop details | Review form | Unsafe warning |
-| --- | --- | --- |
-| ![Shop details](screenshots/shop.png) | ![Review form](screenshots/review.png) | ![Unsafe warning](screenshots/unsafe.png) |
 
 ## How reviews are summarised
 
@@ -72,7 +67,7 @@ React 19, Vite, Tailwind, Leaflet and OpenStreetMap (no map API key), and Supaba
 ---
 
 # For developers
-
+YOU CAN SET THIS UP IN YOUR OWN DEVICE. SINCE THIS IS THE ENTIRE SOURCE CODE, YOU CAN USE THE FOLLOWING STEPS.
 ## Run it
 
 Needs Node 22.12 or newer.
@@ -110,16 +105,6 @@ Without the values below, the app shows a setup screen instead of the map.
 | Searching by name | Nominatim | [Usage policy](https://operations.osmfoundation.org/policies/nominatim/) |
 | Shops in the visible area | Overpass, with Nominatim as a backup | [Fair use](https://dev.overpass-api.de/overpass-doc/en/preface/commons.html) |
 
-These are donated, shared services. Read the rules before publishing the app.
-
-- Nominatim allows at most 1 request per second for the whole app, all users together. It forbids search-as-you-type, so search runs on Enter.
-- Overpass public servers are not meant to be the backend of a widely used app.
-- Keep the attribution on the map, and do not set a Referrer-Policy that hides your site's address.
-- To switch providers, set `VITE_TILE_URL`, `VITE_NOMINATIM_URL` and `VITE_OVERPASS_URL`, then redeploy.
-
-## Deploy
-
-On Vercel or Netlify: import the repository, set the build command to `npm run build` and the output folder to `dist`, and add the Supabase values as environment variables. Then add the live address to Supabase's URL configuration. Open the live link afterwards to confirm the map loads instead of the setup screen.
 
 ## Tests
 
