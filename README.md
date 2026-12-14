@@ -3,10 +3,9 @@
 A community map of how easy, comfortable, private and safe it is to buy menstrual products at real shops.
 
 **Live demo:** [YOUR LIVE LINK]
-**Demo login (optional):** [DEMO EMAIL] / [DEMO PASSWORD]
-**Team:** [YOUR NAME OR TEAM NAME]
+**Team:** PAB
+**Track:** Women's Health & Wellness
 
-![The FlowMap map with review pins](screenshots/map.png)
 
 ## The problem
 
